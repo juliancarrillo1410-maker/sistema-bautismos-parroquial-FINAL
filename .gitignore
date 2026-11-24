@@ -1,0 +1,54 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# ------------------------------------------------------------------
+# Información privada de la parroquia: NUNCA debe subirse a GitHub
+# ------------------------------------------------------------------
+# Bases de datos (la real y cualquier copia)
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+# Archivos de entorno con la clave de la aplicación
+.env.*
+!.env.example
+# Logotipos y archivos subidos desde el sistema
+/storage/app/private/*
+!/storage/app/private/.gitignore
+# Formatos oficiales escaneados y actas reales
+/public/actas/
+/actas-reales/
+*.pdf
+# Respaldos
+/respaldos/
+/backups/
+*.bak
+*.backup
+*.zip

@@ -1,0 +1,93 @@
+/*
+ * Estilos de la vista de impresión del acta. Independientes de la interfaz
+ * administrativa: esta hoja no carga el menú, ni Tailwind, ni scripts del sistema.
+ * Las medidas (papel, márgenes, tipografía) vienen de config/acta.php.
+ */
+:root {
+    --acta-fuente: Georgia, 'Times New Roman', serif;
+    --acta-tamano: 12pt;
+    --acta-tamano-titulo: 16pt;
+    --acta-interlineado: 1.6;
+    --acta-color: #1f1a14;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #e9e2d4;
+    color: var(--acta-color);
+    font-family: var(--acta-fuente);
+    font-size: var(--acta-tamano);
+    line-height: var(--acta-interlineado);
+}
+
+/* ---------- Barra de herramientas (solo pantalla) ---------- */
+.barra-acta {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 24px;
+    background: #3b2a1c; color: #f8f3e8;
+    font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.4;
+}
+.barra-acta__acciones { display: flex; gap: 8px; }
+.barra-acta a, .barra-acta button {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: 6px; border: 1px solid rgba(248, 243, 232, .35);
+    background: transparent; color: inherit; font: inherit; text-decoration: none; cursor: pointer;
+}
+.barra-acta button.principal { background: #a8823a; border-color: #a8823a; color: #fff; font-weight: 600; }
+.barra-acta a:hover, .barra-acta button:hover { filter: brightness(1.1); }
+.aviso-provisional {
+    padding: 4px 10px; border-radius: 4px; background: #f6e3e0; color: #8a2f2a; font-weight: 600;
+}
+
+/* ---------- Hoja ---------- */
+.escritorio { padding: 32px 16px 64px; }
+.hoja {
+    position: relative;
+    margin: 0 auto;
+    width: var(--acta-ancho, auto);
+    max-width: var(--acta-ancho, 800px);
+    min-height: var(--acta-alto, auto);
+    background: #fff;
+    box-shadow: 0 4px 24px rgba(59, 42, 28, .18);
+    overflow: hidden;
+}
+.hoja__fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+
+/* Plantilla posicionada: cada campo se coloca en milímetros sobre la hoja. */
+.campo-posicionado { position: absolute; white-space: pre-wrap; }
+
+/* ---------- Plantilla provisional ---------- */
+.provisional { padding: 18mm 20mm; }
+.provisional__marca {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    pointer-events: none; font-family: 'Segoe UI', Arial, sans-serif; font-weight: 700;
+    font-size: 40pt; color: rgba(138, 47, 42, .09); transform: rotate(-30deg); text-align: center; line-height: 1.2;
+}
+.provisional__aviso {
+    border: 1.5px dashed #8a2f2a; color: #8a2f2a; padding: 6px 10px; margin-bottom: 18px;
+    font-family: 'Segoe UI', Arial, sans-serif; font-size: 9pt; text-align: center;
+}
+.provisional__logo { display: block; max-height: 22mm; max-width: 40mm; margin: 0 auto 8px; }
+.provisional__encabezado { text-align: center; margin-bottom: 6px; }
+.provisional h1 { font-size: var(--acta-tamano-titulo); text-align: center; margin: 0 0 18px; letter-spacing: .03em; }
+.provisional__espacio {
+    border: 1px dotted #b9ad99; color: #9a8670; font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 8.5pt; text-align: center; padding: 8px; margin: 10px 0;
+}
+.provisional dl { display: grid; grid-template-columns: 34% 1fr; margin: 0; }
+.provisional dt, .provisional dd { padding: 5px 0; border-bottom: 1px solid #e6dfd2; margin: 0; }
+.provisional dt { font-weight: 700; padding-right: 10px; }
+.provisional ul { margin: 0; padding-left: 18px; }
+
+/* ---------- Impresión ---------- */
+@media print {
+    body { background: #fff; }
+    .no-imprimir { display: none !important; }
+    .escritorio { padding: 0; }
+    .hoja { box-shadow: none; margin: 0; max-width: none; width: var(--acta-ancho, auto); }
+    .hoja__fondo.solo-pantalla { display: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

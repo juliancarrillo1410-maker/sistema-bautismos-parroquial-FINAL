@@ -175,7 +175,7 @@ app/
   Support/            Texto (normalización), EstiloActa (CSS de impresión)
 config/acta.php       Papel, márgenes, tipografía y posiciones del acta
 resources/views/      components/, bautismos/, papelera/, configuracion/, actas/
-tests/Feature/        53 pruebas automatizadas
+tests/Feature/        Pruebas automatizadas (Feature y Unit)
 ```
 
 ---

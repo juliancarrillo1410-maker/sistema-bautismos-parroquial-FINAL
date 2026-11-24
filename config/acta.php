@@ -5,73 +5,76 @@
 | Configuración de la plantilla del acta de bautismo
 |--------------------------------------------------------------------------
 |
-| IMPORTANTE: la parroquia todavía no ha proporcionado su formato oficial.
-| Los valores siguientes NO reproducen ningún documento real. Cuando se
-| reciba el escaneo o fotografía del acta, se deben ajustar aquí:
+| La plantilla 'bautismo' reproduce el formato de certificado entregado por
+| la parroquia (Diócesis de Tepic, El Señor de la Misericordia), adaptado del
+| certificado de Confirmación a los datos de bautismo que guarda el sistema.
 |
-|  1. 'plantilla'  → cambiar a 'posicionada' (o a una plantilla nueva en
-|                    resources/views/actas/plantillas/).
-|  2. 'papel'      → tamaño y orientación exactos del formato impreso.
-|  3. 'margenes'   → márgenes reales.
-|  4. 'fondo'      → imagen del formato escaneado para alinear los campos
-|                    en pantalla (por defecto no se imprime).
-|  5. 'campos'     → posición en milímetros de cada dato sobre la hoja.
+| Plantillas disponibles en resources/views/actas/plantillas/:
+|   'bautismo'     → formato de la parroquia (predeterminada)
+|   'posicionada'  → coloca cada dato en milímetros sobre papel preimpreso
+|   'provisional'  → vista de prueba, marcada como no oficial
 |
-| Un valor null significa "no definido": se usa el comportamiento por
-| defecto del navegador y no se supone ninguna medida.
+| Un valor null significa "no definido": se respeta el comportamiento por
+| defecto del navegador.
 |
 */
 
 return [
 
-    // Nombre del archivo en resources/views/actas/plantillas/ (sin .blade.php).
-    // 'provisional' = vista de prueba, claramente marcada como no oficial.
-    'plantilla' => env('ACTA_PLANTILLA', 'provisional'),
+    'plantilla' => env('ACTA_PLANTILLA', 'bautismo'),
 
     'papel' => [
-        // Ej.: 'letter', 'legal', 'A4' o medidas exactas '216mm 330mm'. null = no definido.
-        'tamano' => null,
-        // 'portrait' (vertical) o 'landscape' (horizontal). null = no definido.
+        // Media carta (5.5 × 8.5 pulgadas), que coincide con la proporción del
+        // formato entregado. Para carta use 'letter'; para medidas exactas '216mm 279mm'.
+        'tamano' => '139.7mm 215.9mm',
         'orientacion' => null,
     ],
 
-    // Márgenes de impresión (ej. '15mm'). null = margen por defecto del navegador.
+    // El marco del certificado ya deja su propio margen, por eso la hoja va sin margen.
+    // Si la impresora recorta el borde, aumente estos valores (ej. '4mm').
     'margenes' => [
-        'superior' => null,
-        'derecho' => null,
-        'inferior' => null,
-        'izquierdo' => null,
+        'superior' => '0',
+        'derecho' => '0',
+        'inferior' => '0',
+        'izquierdo' => '0',
     ],
 
     'tipografia' => [
-        // Solo fuentes instaladas en Windows (no se descargan de internet).
-        'familia' => 'Georgia, "Times New Roman", serif',
-        'tamano_base' => '12pt',
+        // Solo fuentes instaladas en Windows o incluidas en el sistema (sin internet).
+        'familia' => '"Times New Roman", Times, Tinos, "Liberation Serif", serif',
+        'tamano_base' => '10.5pt',
         'tamano_titulo' => '16pt',
-        'interlineado' => '1.6',
-        'color' => '#1f1a14',
+        'interlineado' => '1.25',
+        'color' => '#000000',
     ],
 
-    // Encabezado y logotipo del acta. El texto del encabezado debe copiarse
-    // literalmente del formato oficial; mientras tanto se deja vacío.
+    // Textos e imágenes del formato. Las imágenes son rutas dentro de public/
+    // (la carpeta public/actas/ no se sube a GitHub).
     'encabezado' => [
-        'mostrar_logo' => false,   // usa el logotipo cargado en Configuración
-        'lineas' => [],            // ej. ['Línea 1 del encabezado oficial', 'Línea 2']
+        'titulo' => 'CERTIFICADO DE BAUTISMO',
+        'diocesis' => 'DIOCESIS DE TEPIC',
+        'parroquia' => 'EL SEÑOR DE LA MISERICORDIA',
+        'logo' => 'actas/logo-parroquia.png',
+        // Si no existe el archivo anterior, se usa el logotipo cargado en Configuración.
+        'usar_logo_configuracion' => true,
+        'marca_agua' => 'actas/paloma.png',
+        'cita' => '“Todos los que han sido bautizados en Cristo, se han revestido de Cristo”.',
+        'cita_referencia' => '(Gálatas 3,27)',
+        'sacramento' => 'Recibió el Sacramento del Bautismo',
+        'firma' => 'Lo certifica',
+        // Para la plantilla 'provisional'.
+        'mostrar_logo' => false,
+        'lineas' => [],
     ],
 
-    // Imagen de fondo con el formato escaneado (ruta dentro de public/, p. ej.
-    // 'actas/formato-oficial.jpg'). Sirve para colocar los campos encima.
+    // Imagen de fondo con un formato escaneado (solo plantilla 'posicionada').
     'fondo' => [
         'imagen' => null,
-        'imprimir' => false, // false = solo se ve en pantalla, no en papel
+        'imprimir' => false,
         'opacidad' => 0.5,
     ],
 
-    // Posición de cada campo para la plantilla 'posicionada' (en milímetros,
-    // medidos desde la esquina superior izquierda de la hoja).
-    // Campos disponibles: nombre_completo, nombres, apellido_paterno,
-    // apellido_materno, nombre_padre, nombre_madre, padrinos_texto, fecha,
-    // fecha_larga, dia, mes, anio, lugar_bautismo, parroquia, libro, pagina, acta.
+    // Posición de cada campo para la plantilla 'posicionada' (en milímetros).
     'campos' => [
         // 'nombre_completo' => ['arriba' => 60, 'izquierda' => 40, 'ancho' => 120, 'tamano' => '13pt', 'alineacion' => 'left'],
     ],

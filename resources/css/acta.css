@@ -1,3 +1,5 @@
+@import '@fontsource/great-vibes/latin-400.css';
+
 /*
  * Estilos de la vista de impresión del acta. Independientes de la interfaz
  * administrativa: esta hoja no carga el menú, ni Tailwind, ni scripts del sistema.
@@ -82,6 +84,68 @@ body {
 .provisional dt { font-weight: 700; padding-right: 10px; }
 .provisional ul { margin: 0; padding-left: 18px; }
 
+/* ---------- Certificado de bautismo (formato de la parroquia) ----------
+ * Medidas en milímetros sobre media carta (139.7 × 215.9 mm).
+ */
+.acta-bautismo { position: absolute; inset: 0; }
+.ab-marco {
+    position: absolute; inset: 6.5mm 6.5mm 6mm;
+    border: 1.3mm solid #000; border-radius: 5mm;
+    padding: 2.5mm 6mm 4mm;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+}
+.ab-paloma {
+    position: absolute; left: 50%; top: 96mm; width: 50mm; transform: translateX(-50%);
+    opacity: .55; pointer-events: none; z-index: 0;
+}
+.ab-marco > *:not(.ab-paloma) { position: relative; z-index: 1; }
+
+.ab-encabezado { position: relative; text-align: center; min-height: 30mm; }
+.ab-titulo { margin: 0; font-size: var(--acta-tamano-titulo); font-weight: 400; letter-spacing: .01em; line-height: 1.2; }
+.ab-barra { width: 70mm; height: 1mm; margin: 1.2mm auto 1.5mm; background: #000; border-radius: .5mm; }
+.ab-logo {
+    position: absolute; left: -1mm; top: 9mm; width: 15mm; height: 20.5mm;
+    object-fit: cover; border-radius: 3.5mm;
+}
+.ab-diocesis { margin: 0; font-size: 14pt; font-weight: 700; letter-spacing: .02em; }
+.ab-parroquia { margin: .8mm 0 0; font-size: 8.5pt; font-weight: 700; letter-spacing: .03em; }
+
+.ab-cita {
+    margin: 1mm 2mm 0 3mm; font-family: 'Great Vibes', cursive; font-size: 15pt; line-height: 1.4;
+}
+.ab-cita-ref { float: right; margin-right: 6mm; }
+
+.ab-nombre {
+    margin-top: 9mm; min-height: 7mm; border-bottom: .5mm solid #000;
+    text-align: center; font-size: 13pt; font-weight: 700; line-height: 1.2;
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: .4mm;
+}
+.ab-nombre .compacto { font-size: 11pt; }
+.ab-sacramento { margin: 1.5mm 0 1mm; text-align: center; font-size: 13pt; }
+
+.ab-campos { display: flex; flex-direction: column; gap: 5mm; margin-top: 1mm; }
+.ab-renglon { display: flex; align-items: flex-end; gap: 1.6mm; min-height: 5.5mm; white-space: nowrap; }
+.ab-separado { margin-top: 1.5mm; }
+.ab-linea {
+    flex: 1; min-width: 0; min-height: 5mm; border-bottom: .45mm solid #000;
+    text-align: center; overflow: hidden; text-overflow: ellipsis; padding-bottom: .2mm;
+}
+.ab-linea.compacto { font-size: 8.5pt; }
+.ab-corta { flex: 0 0 12mm; }
+.ab-mes { flex: 0 0 34mm; }
+.ab-anio { flex: 0 0 22mm; }
+.ab-acta { flex: 0 0 22mm; }
+
+.ab-firma { margin-top: auto; align-self: flex-end; width: 42mm; text-align: center; }
+.ab-firma p { margin: 0 0 12mm; font-weight: 700; }
+.ab-firma-linea { border-bottom: .45mm solid #000; }
+
+@media screen {
+    /* En pantalla se amplía para leer cómodamente; al imprimir se usa el tamaño real. */
+    .hoja:has(.acta-bautismo) { zoom: 1.45; }
+}
+
 /* ---------- Impresión ---------- */
 @media print {
     body { background: #fff; }
@@ -89,5 +153,6 @@ body {
     .escritorio { padding: 0; }
     .hoja { box-shadow: none; margin: 0; max-width: none; width: var(--acta-ancho, auto); }
     .hoja__fondo.solo-pantalla { display: none; }
+    .hoja:has(.acta-bautismo) { height: calc(var(--acta-alto, 215.9mm) - .6mm); min-height: 0; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

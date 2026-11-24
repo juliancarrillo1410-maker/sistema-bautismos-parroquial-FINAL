@@ -50,7 +50,7 @@ class EstiloActa
             $page[] = 'size: '.$limpiar($o);
         }
         $margenes = $config['margenes'] ?? [];
-        if (array_filter($margenes)) {
+        if (array_filter($margenes, fn ($m) => $m !== null && $m !== '')) {
             $page[] = 'margin: '.implode(' ', array_map(fn ($k) => $limpiar($margenes[$k] ?? '0') ?: '0', ['superior', 'derecho', 'inferior', 'izquierdo']));
         }
         if ($page) {

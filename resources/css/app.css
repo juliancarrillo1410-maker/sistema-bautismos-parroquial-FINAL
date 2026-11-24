@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../js';
+
+/*
+ * Identidad visual: crema, beige, blanco cálido, dorado discreto y marrón oscuro.
+ * Solo se usan fuentes instaladas en Windows para no depender de internet.
+ */
+@theme {
+    --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --font-serif: Georgia, Cambria, 'Times New Roman', serif;
+
+    --color-blanco: #fffdf8;
+    --color-crema: #f8f3e8;
+    --color-beige: #ece2cf;
+    --color-beige-oscuro: #d9cab0;
+    --color-dorado: #a8823a;
+    --color-dorado-claro: #e9d9b4;
+    --color-dorado-oscuro: #7d5f24;
+    --color-cafe: #3b2a1c;
+    --color-cafe-medio: #6b5642;
+    --color-cafe-claro: #9a8670;
+    --color-vino: #8a2f2a;
+    --color-vino-claro: #f6e3e0;
+    --color-olivo: #4f6b3a;
+    --color-olivo-claro: #e6eddc;
+}
+
+@layer base {
+    html { @apply bg-crema text-cafe antialiased; }
+    h1, h2, h3 { @apply font-serif; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-dorado; }
+    [x-cloak], [hidden] { display: none !important; }
+}
+
+@layer components {
+    .campo-input {
+        @apply block w-full rounded-md border border-beige-oscuro bg-blanco px-3 py-2 text-cafe shadow-xs
+               placeholder:text-cafe-claro/70 focus:border-dorado focus:ring-2 focus:ring-dorado-claro focus:outline-none;
+    }
+    .campo-input[aria-invalid='true'] { @apply border-vino ring-1 ring-vino/30; }
+    .tarjeta { @apply rounded-lg border border-beige bg-blanco shadow-sm; }
+    .tabla th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-cafe-medio; }
+    .tabla td { @apply px-4 py-3 align-top; }
+}

@@ -18,7 +18,7 @@ class Bautismo extends Model
     protected $fillable = [
         'nombres', 'apellido_paterno', 'apellido_materno',
         'nombre_padre', 'nombre_madre',
-        'fecha_bautismo', 'lugar_bautismo', 'parroquia',
+        'fecha_bautismo', 'lugar_bautismo', 'parroquia', 'sacerdote',
         'libro', 'pagina', 'acta',
     ];
 

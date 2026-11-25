@@ -56,9 +56,10 @@
                 <span>del año</span><span class="ab-linea ab-anio" data-campo="anio">{{ $acta['anio'] }}</span>
             </div>
 
-            {{-- El sistema no guarda el nombre del ministro: este renglón se llena a mano. --}}
+            {{-- Si el registro no tiene sacerdote, el renglón queda en blanco para llenarse a mano. --}}
             <div class="ab-renglon">
-                <span>De manos de:</span><span class="ab-linea"></span>
+                <span>De manos de:</span>
+                <span class="ab-linea {{ $compacto((string) $acta['sacerdote'], 44) }}" data-campo="sacerdote">{{ $acta['sacerdote'] }}</span>
             </div>
 
             <div class="ab-renglon">

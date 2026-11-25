@@ -107,7 +107,7 @@ Desde la ficha, **GENERAR ACTA** abre una vista de impresión independiente que 
 
 El acta usa el **Certificado de Bautismo** de la parroquia (Diócesis de Tepic, El Señor de la Misericordia), adaptado del certificado de Confirmación que entregó la parroquia. Se imprime en **media carta** (5.5 × 8.5 in). En el diálogo de impresión elija ese tamaño de papel, escala 100 % y sin encabezados ni pies de página del navegador.
 
-El renglón **«De manos de»** queda en blanco para llenarse a mano, porque el sistema no guarda el nombre del ministro.
+El renglón **«De manos de»** muestra el sacerdote capturado en el registro. Si el registro no lo tiene (por ejemplo, registros antiguos), queda en blanco para llenarse a mano.
 
 ---
 
@@ -142,7 +142,7 @@ Las imágenes del acta están en `public\actas\` (`logo-parroquia.png` y `paloma
 
 Las medidas finas del diseño (tamaños de letra, separación de renglones) están en `resources\css\acta.css`, sección «Certificado de bautismo». Después de modificarlas hay que ejecutar `npm run build`.
 
-Datos disponibles para las plantillas: `nombre_completo`, `nombres`, `apellido_paterno`, `apellido_materno`, `nombre_padre`, `nombre_madre`, `padrinos` (lista), `padrinos_texto`, `fecha`, `fecha_larga`, `dia`, `mes`, `anio`, `lugar_bautismo`, `parroquia`, `libro`, `pagina`, `acta`.
+Datos disponibles para las plantillas: `nombre_completo`, `nombres`, `apellido_paterno`, `apellido_materno`, `nombre_padre`, `nombre_madre`, `padrinos` (lista), `padrinos_texto`, `fecha`, `fecha_larga`, `dia`, `mes`, `anio`, `lugar_bautismo`, `parroquia`, `sacerdote`, `libro`, `pagina`, `acta`.
 
 ---
 
@@ -210,7 +210,6 @@ git ls-files | findstr /i "sqlite .env actas respaldo"
 
 ## Pendientes
 
-- **Ministro («De manos de»):** se llena a mano; puede agregarse como campo si la parroquia lo requiere.
 - **Cita bíblica del acta:** se usa Gálatas 3,27 en lugar de la cita de Confirmación (Hechos 1,8); la parroquia puede cambiarla en `config\acta.php`.
 - **Respaldos:** no implementados en esta versión (decisión del proyecto). El acceso a datos está centralizado en un solo archivo SQLite configurable, por lo que un módulo de respaldo puede agregarse después sin cambiar la arquitectura.
 - **Campos adicionales** (fecha y lugar de nacimiento, abuelos): no incluidos en esta versión; pueden agregarse con una migración nueva si la parroquia los requiere.

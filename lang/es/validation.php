@@ -41,6 +41,7 @@ return [
         'fecha_bautismo' => 'fecha del bautismo',
         'lugar_bautismo' => 'lugar del bautismo',
         'parroquia' => 'parroquia',
+        'sacerdote' => 'nombre del sacerdote',
         'libro' => 'número de libro',
         'pagina' => 'número de página',
         'acta' => 'número de acta',

@@ -31,6 +31,7 @@
         <dt>Bautizado(a)</dt>        <dd data-campo="nombre_completo">{{ $acta['nombre_completo'] }}</dd>
         <dt>Fecha del bautismo</dt>  <dd data-campo="fecha_larga">{{ $acta['fecha_larga'] }}</dd>
         <dt>Lugar del bautismo</dt>  <dd data-campo="lugar_bautismo">{{ $acta['lugar_bautismo'] ?: '—' }}</dd>
+        <dt>Sacerdote</dt>           <dd data-campo="sacerdote">{{ $acta['sacerdote'] ?: '—' }}</dd>
         <dt>Parroquia</dt>           <dd data-campo="parroquia">{{ $acta['parroquia'] }}</dd>
         <dt>Padre</dt>               <dd data-campo="nombre_padre">{{ $acta['nombre_padre'] ?: '—' }}</dd>
         <dt>Madre</dt>               <dd data-campo="nombre_madre">{{ $acta['nombre_madre'] ?: '—' }}</dd>

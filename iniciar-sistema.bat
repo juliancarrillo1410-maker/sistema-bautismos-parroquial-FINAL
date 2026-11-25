@@ -31,10 +31,11 @@ if errorlevel 1 (
     exit /b 1
 )
 
-"%PHP%" -m | findstr /i /x "pdo_sqlite" >nul
+rem Comprueba las extensiones con PHP mismo (findstr no es confiable con la salida de PHP).
+"%PHP%" -r "$f = []; foreach (['pdo_sqlite', 'sqlite3', 'fileinfo', 'mbstring', 'openssl'] as $e) { if (!extension_loaded($e)) { $f[] = $e; } } if ($f) { echo '[ERROR] Faltan extensiones de PHP: ', implode(', ', $f), PHP_EOL; exit(1); }"
 if errorlevel 1 (
-    echo [ERROR] La extension pdo_sqlite de PHP no esta activada.
-    echo Activela en php.ini ^(extension=pdo_sqlite^). Consulte el README.md.
+    echo En Laragon: menu PHP ^> Extensions, y marquelas. Consulte el README.md.
+    echo PHP usado: "%PHP%"
     pause
     exit /b 1
 )

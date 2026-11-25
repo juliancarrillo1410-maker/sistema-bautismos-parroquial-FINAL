@@ -15,7 +15,7 @@ class BautismoRequest extends FormRequest
     /** Limpia espacios y descarta filas de padrino que vienen completamente vacías del final. */
     protected function prepareForValidation(): void
     {
-        $textos = ['nombres', 'apellido_paterno', 'apellido_materno', 'nombre_padre', 'nombre_madre', 'lugar_bautismo', 'parroquia'];
+        $textos = ['nombres', 'apellido_paterno', 'apellido_materno', 'nombre_padre', 'nombre_madre', 'lugar_bautismo', 'parroquia', 'sacerdote'];
         $limpios = [];
         foreach ($textos as $campo) {
             if ($this->has($campo)) {
@@ -42,6 +42,7 @@ class BautismoRequest extends FormRequest
             'fecha_bautismo' => ['required', 'date_format:Y-m-d', 'after_or_equal:1500-01-01', 'before_or_equal:today'],
             'lugar_bautismo' => ['nullable', 'string', 'max:200'],
             'parroquia' => ['required', 'string', 'max:200'],
+            'sacerdote' => ['nullable', 'string', 'max:200'],
             'libro' => ['required', 'integer', 'min:1', 'max:999999'],
             'pagina' => ['required', 'integer', 'min:1', 'max:999999'],
             'acta' => ['required', 'integer', 'min:1', 'max:999999'],

@@ -6,7 +6,7 @@
 
     <x-alertas />
 
-    <form method="GET" action="{{ route('papelera.index') }}" class="mb-6 flex max-w-xl gap-3" role="search">
+    <form method="GET" action="{{ route('papelera.index') }}" class="mb-6 flex max-w-xl gap-3" role="search" autocomplete="off">
         <label for="p-q" class="sr-only">Buscar en la papelera</label>
         <input id="p-q" name="q" type="search" value="{{ $q }}" placeholder="Buscar por nombre en la papelera" class="campo-input">
         <x-boton tipo="submit" variante="secundario" icono="buscar">Buscar</x-boton>

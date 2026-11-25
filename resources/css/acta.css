@@ -131,7 +131,13 @@ body {
     flex: 1; min-width: 0; min-height: 5mm; border-bottom: .45mm solid #000;
     text-align: center; overflow: hidden; text-overflow: ellipsis; padding-bottom: .2mm;
 }
-.ab-linea.compacto { font-size: 8.5pt; }
+/* Datos capturados: más negros y un poco más anchos que las etiquetas impresas. */
+.ab-linea {
+    color: #000; font-weight: 700; font-size: 11pt; letter-spacing: .035em;
+    -webkit-text-stroke: .15px #000;
+}
+.ab-nombre span { letter-spacing: .035em; -webkit-text-stroke: .15px #000; }
+.ab-linea.compacto { font-size: 9pt; letter-spacing: .02em; }
 .ab-corta { flex: 0 0 12mm; }
 .ab-mes { flex: 0 0 34mm; }
 .ab-anio { flex: 0 0 22mm; }

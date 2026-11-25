@@ -12,7 +12,7 @@
     <input id="{{ $id }}" name="{{ $nombre }}" type="{{ $tipo }}" value="{{ old($claveError, $valor) }}"
         @if ($requerido) required @endif
         @if ($error) aria-invalid="true" aria-describedby="{{ $id }}-error" @endif
-        {{ $attributes->except('class')->merge(['class' => 'campo-input']) }}>
+        {{ $attributes->except('class')->merge(['class' => 'campo-input', 'autocomplete' => 'off']) }}>
     @if ($error)
         <p id="{{ $id }}-error" class="mt-1 text-sm text-vino">{{ $error }}</p>
     @elseif ($ayuda)

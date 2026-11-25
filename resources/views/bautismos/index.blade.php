@@ -10,7 +10,7 @@
     <x-alertas />
 
     {{-- Filtros combinables --}}
-    <form method="GET" action="{{ route('bautismos.index') }}" class="tarjeta mb-6 p-5" role="search">
+    <form method="GET" action="{{ route('bautismos.index') }}" class="tarjeta mb-6 p-5" role="search" autocomplete="off">
         <input type="hidden" name="orden" value="{{ $orden }}">
         <input type="hidden" name="dir" value="{{ $dir }}">
         <div class="grid gap-4 md:grid-cols-12">

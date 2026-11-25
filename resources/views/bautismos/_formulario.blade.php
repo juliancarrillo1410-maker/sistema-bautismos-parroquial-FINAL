@@ -40,7 +40,7 @@
     </section>
 @endif
 
-<form method="POST" action="{{ $accion }}" class="space-y-6">
+<form method="POST" action="{{ $accion }}" class="space-y-6" autocomplete="off">
     @csrf
     @if ($metodo !== 'POST') @method($metodo) @endif
     @if ($duplicados)<input type="hidden" name="confirmar_duplicado" value="1">@endif
@@ -75,8 +75,10 @@
     </x-seccion>
 
     <x-seccion titulo="Datos del bautismo" numero="4">
-        <div class="grid gap-4 md:grid-cols-3">
+        <div class="grid gap-4 md:grid-cols-2">
             <x-campo nombre="fecha_bautismo" etiqueta="Fecha del bautismo" tipo="date" :valor="$bautismo->fecha_bautismo?->format('Y-m-d')" requerido min="1500-01-01" :max="now()->format('Y-m-d')" />
+            <x-campo nombre="sacerdote" etiqueta="Sacerdote que bautizó" :valor="$bautismo->sacerdote" maxlength="200"
+                placeholder="Ej. Pbro. Nombre Apellido" ayuda="Aparece en el acta en el renglón «De manos de»." />
             <x-campo nombre="lugar_bautismo" etiqueta="Lugar del bautismo" :valor="$bautismo->lugar_bautismo" maxlength="200" />
             <x-campo nombre="parroquia" etiqueta="Nombre de la parroquia" :valor="$bautismo->parroquia" requerido maxlength="200" />
         </div>

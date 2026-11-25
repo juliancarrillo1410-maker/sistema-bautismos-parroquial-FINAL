@@ -71,6 +71,7 @@
             <x-seccion titulo="Bautismo">
                 <dl class="divide-y divide-beige">
                     <x-dato etiqueta="Fecha">{{ $bautismo->fecha_bautismo->locale('es')->translatedFormat('j \d\e F \d\e Y') }}</x-dato>
+                    <x-dato etiqueta="Sacerdote">{{ $bautismo->sacerdote }}</x-dato>
                     <x-dato etiqueta="Lugar">{{ $bautismo->lugar_bautismo }}</x-dato>
                     <x-dato etiqueta="Parroquia">{{ $bautismo->parroquia }}</x-dato>
                 </dl>

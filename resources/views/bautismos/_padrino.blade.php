@@ -7,7 +7,7 @@
         <label for="padrino-{{ $numero }}" class="mb-1 block text-sm font-medium text-cafe">
             <span data-padrino-numero>Padrino {{ $numero }}</span> <span class="text-dorado-oscuro">*</span>
         </label>
-        <input id="padrino-{{ $numero }}" type="text" name="padrinos[]" value="{{ $nombre }}" required maxlength="200"
+        <input id="padrino-{{ $numero }}" type="text" name="padrinos[]" value="{{ $nombre }}" required maxlength="200" autocomplete="off"
                placeholder="Nombre completo" class="campo-input" @if ($error) aria-invalid="true" @endif>
         @if ($error)<p class="mt-1 text-sm text-vino">{{ $error }}</p>@endif
     </div>

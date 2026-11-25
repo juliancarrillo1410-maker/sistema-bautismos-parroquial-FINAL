@@ -35,6 +35,7 @@ class DatosActa
             'anio' => $fecha->format('Y'),
             'lugar_bautismo' => $bautismo->lugar_bautismo,
             'parroquia' => $bautismo->parroquia,
+            'sacerdote' => $bautismo->sacerdote,
             'libro' => $bautismo->libro,
             'pagina' => $bautismo->pagina,
             'acta' => $bautismo->acta,

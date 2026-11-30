@@ -152,7 +152,66 @@ function iniciarBuscadorRapido() {
     input.addEventListener('focus', () => { if (lista.innerHTML.trim()) lista.hidden = false; });
 }
 
+// ---------- Selección de registros para imprimir varias actas ----------
+function iniciarSeleccionActas() {
+    const barra = document.querySelector('[data-seleccion]');
+    if (!barra) return;
+    const CLAVE = 'bautismos.seleccion-actas';
+    const maximo = Number(barra.dataset.maximo) || 100;
+    const casillas = [...document.querySelectorAll('[data-seleccionar-registro]')];
+    const todas = document.querySelector('[data-seleccionar-pagina]');
+    const aviso = barra.querySelector('[data-seleccion-aviso]');
+
+    // La selección se guarda en la pestaña (sessionStorage) para conservarla entre páginas y filtros.
+    const leer = () => {
+        try { return JSON.parse(sessionStorage.getItem(CLAVE)) || []; } catch { return []; }
+    };
+    const guardar = (ids) => {
+        try { sessionStorage.setItem(CLAVE, JSON.stringify(ids)); } catch { /* sin almacenamiento: solo esta página */ }
+    };
+    let seleccion = leer();
+
+    const pintar = () => {
+        casillas.forEach((c) => { c.checked = seleccion.includes(c.value); });
+        const marcadas = casillas.filter((c) => c.checked).length;
+        if (todas) {
+            todas.checked = casillas.length > 0 && marcadas === casillas.length;
+            todas.indeterminate = marcadas > 0 && marcadas < casillas.length;
+        }
+        const n = seleccion.length;
+        barra.hidden = n === 0;
+        barra.querySelector('[data-seleccion-total]').textContent = n;
+        barra.querySelector('[data-seleccion-texto]').textContent = n === 1 ? 'registro seleccionado' : 'registros seleccionados';
+        const imprimir = barra.querySelector('[data-seleccion-imprimir]');
+        imprimir.lastChild.textContent = n === 1 ? ' Imprimir acta' : ` Imprimir ${n} actas`;
+        aviso.hidden = n <= maximo;
+        aviso.textContent = `Máximo ${maximo} actas por impresión.`;
+        imprimir.disabled = n === 0 || n > maximo;
+    };
+
+    const cambiar = (id, marcar) => {
+        seleccion = seleccion.filter((x) => x !== id);
+        if (marcar) seleccion.push(id);
+    };
+
+    casillas.forEach((c) => c.addEventListener('change', () => { cambiar(c.value, c.checked); guardar(seleccion); pintar(); }));
+    todas?.addEventListener('change', () => {
+        casillas.forEach((c) => cambiar(c.value, todas.checked));
+        guardar(seleccion); pintar();
+    });
+    barra.querySelector('[data-seleccion-limpiar]').addEventListener('click', () => { seleccion = []; guardar(seleccion); pintar(); });
+    barra.querySelector('[data-seleccion-imprimir]').addEventListener('click', () => {
+        if (seleccion.length === 0 || seleccion.length > maximo) return;
+        const params = new URLSearchParams();
+        seleccion.forEach((id) => params.append('ids[]', id));
+        window.location.href = `${barra.dataset.url}?${params}`;
+    });
+
+    pintar();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    iniciarSeleccionActas();
     iniciarMenu();
     iniciarConfirmaciones();
     iniciarPadrinos();

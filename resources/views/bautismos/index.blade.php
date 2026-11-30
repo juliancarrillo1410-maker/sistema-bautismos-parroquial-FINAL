@@ -49,11 +49,28 @@
         </div>
     </form>
 
+    {{-- Barra de impresión de varias actas (la selección se conserva al cambiar de página) --}}
+    <div data-seleccion data-url="{{ route('bautismos.actas.lote') }}" data-maximo="{{ \App\Http\Requests\ActasLoteRequest::MAXIMO }}" hidden
+         class="sticky top-0 z-20 mb-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dorado bg-dorado-claro/60 px-4 py-3 shadow-sm lg:top-2">
+        <p class="text-sm font-medium text-cafe" aria-live="polite">
+            <span data-seleccion-total>0</span> <span data-seleccion-texto>registros seleccionados</span>
+            <span data-seleccion-aviso hidden class="ml-2 text-vino"></span>
+        </p>
+        <div class="flex gap-2">
+            <x-boton variante="fantasma" tamano="chico" icono="cerrar" data-seleccion-limpiar>Quitar selección</x-boton>
+            <x-boton variante="primario" icono="imprimir" data-seleccion-imprimir>Imprimir actas seleccionadas</x-boton>
+        </div>
+    </div>
+
     <div class="tarjeta overflow-hidden">
         <div class="overflow-x-auto">
             <table class="tabla w-full min-w-[900px] text-sm">
                 <thead class="border-b border-beige bg-crema">
                     <tr>
+                        <th class="w-10 !pr-0">
+                            <input type="checkbox" data-seleccionar-pagina title="Seleccionar todos los de esta página" aria-label="Seleccionar todos los de esta página"
+                                   class="size-4 rounded border-beige-oscuro text-dorado focus:ring-dorado">
+                        </th>
                         <th><x-orden columna="nombre" :actual="$orden" :dir="$dir">Bautizado</x-orden></th>
                         <th><x-orden columna="fecha" :actual="$orden" :dir="$dir">Fecha</x-orden></th>
                         <th>Padres</th>
@@ -65,7 +82,12 @@
                 </thead>
                 <tbody class="divide-y divide-beige">
                     @forelse ($bautismos as $b)
-                        <tr class="hover:bg-crema/60">
+                        <tr class="hover:bg-crema/60 has-[:checked]:bg-dorado-claro/30">
+                            <td class="!pr-0">
+                                <input type="checkbox" value="{{ $b->id }}" data-seleccionar-registro
+                                       aria-label="Seleccionar a {{ $b->nombre_completo }} para imprimir su acta"
+                                       class="size-4 rounded border-beige-oscuro text-dorado focus:ring-dorado">
+                            </td>
                             <td>
                                 <a href="{{ route('bautismos.show', $b) }}" class="font-medium text-cafe hover:text-dorado-oscuro hover:underline">
                                     {{ $b->apellido_paterno }} {{ $b->apellido_materno }}, {{ $b->nombres }}
@@ -93,7 +115,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="py-12 text-center text-cafe-claro">
+                            <td colspan="8" class="py-12 text-center text-cafe-claro">
                                 @if ($filtros)
                                     No se encontraron bautizados con los filtros aplicados.
                                 @else

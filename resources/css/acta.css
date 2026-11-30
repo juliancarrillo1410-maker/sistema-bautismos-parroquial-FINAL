@@ -56,6 +56,8 @@ body {
     box-shadow: 0 4px 24px rgba(59, 42, 28, .18);
     overflow: hidden;
 }
+.hoja + .hoja { margin-top: 24px; }
+.barra-acta__resumen { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
 .hoja__fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
 
 /* Plantilla posicionada: cada campo se coloca en milímetros sobre la hoja. */
@@ -157,7 +159,9 @@ body {
     body { background: #fff; }
     .no-imprimir { display: none !important; }
     .escritorio { padding: 0; }
-    .hoja { box-shadow: none; margin: 0; max-width: none; width: var(--acta-ancho, auto); }
+    .hoja { box-shadow: none; margin: 0; max-width: none; width: var(--acta-ancho, auto); break-after: page; page-break-after: always; }
+    .hoja + .hoja { margin-top: 0; }
+    .hoja:last-child { break-after: auto; page-break-after: auto; }
     .hoja__fondo.solo-pantalla { display: none; }
     .hoja:has(.acta-bautismo) { height: calc(var(--acta-alto, 215.9mm) - .6mm); min-height: 0; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

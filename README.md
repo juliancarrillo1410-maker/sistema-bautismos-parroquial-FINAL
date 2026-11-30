@@ -92,7 +92,7 @@ Cierre la ventana negra (o pulse `Ctrl + C` dentro de ella y responda `S`). Al c
 | Sección | Qué permite |
 |---|---|
 | **Inicio** | Total de bautizados activos, buscador rápido por nombre (al elegir un resultado abre la ficha) y botón para registrar. |
-| **Bautizados** | Tabla paginada y ordenable. Filtros combinables por nombre, rango de fechas, libro, página y acta. |
+| **Bautizados** | Tabla paginada y ordenable. Filtros combinables por nombre, rango de fechas, libro, página y acta. Casillas para seleccionar registros (también en páginas distintas) e **imprimir varias actas a la vez**. |
 | **Registrar bautizado** | Formulario en 5 secciones. Se pueden agregar y quitar padrinos libremente. |
 | **Ficha** | Todos los datos del bautizado, sus padrinos y el botón **GENERAR ACTA**. |
 | **Papelera** | Registros eliminados. Se conservan indefinidamente hasta restaurarlos o eliminarlos definitivamente. |
@@ -101,6 +101,9 @@ Cierre la ventana negra (o pulse `Ctrl + C` dentro de ella y responda `S`). Al c
 - **Búsqueda por nombre:** no distingue mayúsculas ni acentos (“jose nunez” encuentra “José Núñez”).
 - **Posibles duplicados:** antes de guardar se buscan registros con el mismo libro/página/acta, o con el mismo nombre y la misma fecha, o el mismo nombre y la misma madre (incluidos los de la papelera). Si hay coincidencias se muestra una advertencia con los registros y el botón **“Guardar de todos modos”**. Nunca se bloquea el guardado.
 - **Eliminar:** envía a la papelera (el registro y sus padrinos se conservan). **Eliminar definitivamente** solo es posible desde la papelera y pide confirmación.
+
+### Imprimir varias actas a la vez
+En **Bautizados**, marque la casilla de cada registro (la casilla del encabezado marca toda la página). La selección se conserva al cambiar de página o de filtro mientras la pestaña siga abierta. Pulse **Imprimir N actas**: se abre un solo documento con un acta por hoja y se imprime todo con un solo clic. Máximo 100 actas por impresión; los registros que estén en la papelera se omiten con un aviso.
 
 ### Acta de bautismo
 Desde la ficha, **GENERAR ACTA** abre una vista de impresión independiente que se construye **cada vez** con los datos actuales del registro. El botón **Imprimir** usa el diálogo de impresión del navegador (donde también puede elegirse *Guardar como PDF*). La barra superior no aparece en papel.
